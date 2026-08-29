@@ -67,16 +67,17 @@ export default function SplashScreen({ onComplete }) {
               I&apos;M
             </motion.span>
 
-            <div className="relative flex items-center min-w-[320px] lg:min-w-[520px] h-[80px] lg:h-[100px] overflow-hidden px-2">
+            <div className="relative flex items-center min-w-[340px] lg:min-w-[680px] h-[96px] lg:h-[120px] px-2 overflow-visible">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={roles[index]}
                   initial={{ y: 50, opacity: 0, rotate: -2 }}
                   animate={{ y: 0, opacity: 1, rotate: [-2, 2, -1, 1][index % 4], transition: { duration: 0.35 } }}
                   exit={{ y: -50, opacity: 0, rotate: 2, transition: { duration: 0.3 } }}
-                  className="absolute"
+                  className="absolute flex items-center gap-3 left-0"
                 >
-                  <span className="font-black uppercase tracking-tighter text-4xl lg:text-6xl whitespace-nowrap leading-none" style={{ transform: `rotate(${[-1.5, 1.2, -0.8, 0.9][index % 4]}deg)` }}>{roles[index]}</span>
+                  <span className="font-black uppercase tracking-tighter text-4xl lg:text-6xl whitespace-nowrap leading-none py-2" style={{ transform: `rotate(${[-1.5, 1.2, -0.8, 0.9][index % 4]}deg)` }}>{roles[index]}</span>
+                  <span className="text-4xl lg:text-6xl leading-none select-none">{["🚀","🎨","🎮","➜"][index]}</span>
                 </motion.div>
               </AnimatePresence>
             </div>
