@@ -1,4 +1,5 @@
 import { useState } from "react"
+import { motion } from "framer-motion"
 import { Mail, Copy, Check, CodeXml, Briefcase, Camera, Share2 } from "lucide-react"
 import { Card, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
@@ -20,7 +21,7 @@ export default function Contact() {
 
   return (
     <section id="contact" className="bg-brand-purple border-b-4 border-black">
-      <div className="max-w-7xl mx-auto px-6 py-16 md:py-20">
+      <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: false, amount: 0.3 }} exit={{ opacity: 0, y: 30 }} transition={{ duration: 0.5 }} className="max-w-7xl mx-auto px-6 py-16 md:py-20">
         <Card className="max-w-4xl mx-auto shadow-brutal-lg">
           <CardContent className="p-8 md:p-10 text-center space-y-6">
             <div className="inline-flex bg-brand-yellow border-3 border-black rounded-full px-5 py-2 font-black uppercase text-sm shadow-brutal-sm">Contact ● Open for work</div>
@@ -63,7 +64,7 @@ export default function Contact() {
             <div key={i} className="h-3 w-3 rounded-full border-2 border-black" style={{ background: ["#FFDE59","#FF6B6B","#7BF1A8","#6EC1FF","#FF82AC","#B8A9FF"][i % 6] }} />
           ))}
         </div>
-      </div>
+      </motion.div>
     </section>
   )
 }

@@ -1,41 +1,53 @@
 import { motion } from "framer-motion"
 import { Badge } from "@/components/ui/badge"
-import { skills } from "@/data"
+import { skillGroups } from "@/data"
 import * as Icons from "lucide-react"
 
 export default function Skills() {
   return (
-    <section id="skills" className="bg-brand-mint border-y-4 border-black">
+    <section id="skills" className="bg-white border-y-4 border-black">
       <div className="max-w-7xl mx-auto px-6 py-16 md:py-20">
-        <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
-          <h2 className="font-black uppercase text-4xl md:text-5xl tracking-tighter">
-            Skills <span className="bg-white px-3 border-3 border-black rounded-xl rotate-1 inline-block">& Stack</span>
+        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: false }} transition={{ duration: 0.5 }} className="text-center mb-10">
+          <h2 className="font-black uppercase text-5xl tracking-tighter">
+            Skills <span className="bg-brand-mint px-3 border-3 border-black rounded-xl rotate-1 inline-block">Stack</span>
           </h2>
-          <p className="font-medium text-lg max-w-md">12 tools I use daily — from design tokens to deploy.</p>
-        </div>
+          <p className="font-medium mt-3">Frontend • Backend • Tools — scroll down to load, scroll up to hide</p>
+        </motion.div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-          {skills.map((s, i) => {
-            const Icon = Icons[s.icon] || Icons.Code2
-            return (
-              <motion.div
-                key={s.name}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.05, duration: 0.3 }}
-                whileHover={{ y: -4 }}
-                className="bg-white border-3 border-black rounded-2xl p-5 shadow-brutal-sm hover:shadow-brutal flex flex-col gap-3"
-                style={{ background: "white" }}
-              >
-                <div className="h-12 w-12 rounded-xl border-3 border-black flex items-center justify-center shadow-brutal-sm" style={{ background: s.bg }}>
-                  <Icon size={22} />
-                </div>
-                <p className="font-black uppercase tracking-tight">{s.name}</p>
-                <Badge variant="white" size="sm" className="self-start">Level: Pro</Badge>
-              </motion.div>
-            )
-          })}
+        <div className="grid md:grid-cols-3 gap-6">
+          {skillGroups.map((group, gi) => (
+            <motion.div
+              key={group.title}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false, amount: 0.2 }}
+              exit={{ opacity: 0, y: 40 }}
+              transition={{ delay: gi * 0.12, duration: 0.5 }}
+              className="border-4 border-black rounded-3xl p-6 shadow-brutal"
+              style={{ background: group.bg }}
+            >
+              <h3 className="font-black uppercase text-xl mb-4 bg-white border-3 border-black rounded-xl px-4 py-2 inline-block shadow-brutal-sm">{group.title}</h3>
+              <div className="grid grid-cols-1 gap-3">
+                {group.items.map((s, i) => {
+                  const Icon = Icons[s.icon] || Icons.Code2
+                  return (
+                    <motion.div
+                      key={s.name}
+                      initial={{ opacity: 0, x: -10 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: false }}
+                      transition={{ delay: gi * 0.1 + i * 0.05 }}
+                      className="bg-white border-3 border-black rounded-xl p-3 flex items-center gap-3 shadow-brutal-sm"
+                    >
+                      <span className="h-10 w-10 rounded-lg border-2 border-black flex items-center justify-center" style={{ background: s.bg }}><Icon size={18} /></span>
+                      <span className="font-black uppercase text-sm">{s.name}</span>
+                      <Badge variant="white" size="sm" className="ml-auto">Pro</Badge>
+                    </motion.div>
+                  )
+                })}
+              </div>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>

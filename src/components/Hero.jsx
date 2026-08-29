@@ -18,15 +18,16 @@ export default function Hero() {
   }
 
   return (
-    <section className="bg-brand-yellow border-b-4 border-black">
+    <section className="bg-white">
       <div className="max-w-7xl mx-auto px-6 py-16 md:py-20 grid md:grid-cols-2 gap-10 items-center">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ staggerChildren: 0.1, delayChildren: 0.2 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.3 }}
+          transition={{ staggerChildren: 0.1, delayChildren: 0.1 }}
           className="space-y-6"
         >
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: false }} transition={{ delay: 0.1 }}>
             <Badge variant="white" size="lg" className="mb-4">Available for work ●</Badge>
             <h1 className="font-black uppercase tracking-tighter leading-[0.9] text-5xl md:text-6xl lg:text-7xl">
               {hero.headline} <span className="inline-block bg-black text-white px-3 py-1 rounded-xl rotate-1">{hero.name}</span>
@@ -34,11 +35,11 @@ export default function Hero() {
             <p className="mt-2 font-black text-xl md:text-2xl uppercase text-black/70">{hero.role}</p>
           </motion.div>
 
-          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="font-medium text-lg max-w-xl text-black/80 leading-relaxed">
+          <motion.p initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: false }} transition={{ delay: 0.2 }} className="font-medium text-lg max-w-xl text-black/80 leading-relaxed">
             {hero.sub}
           </motion.p>
 
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="flex flex-wrap gap-3 pt-2">
+          <motion.div initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: false }} transition={{ delay: 0.3 }} className="flex flex-wrap gap-3 pt-2">
             <a href={hero.cv} download onClick={handleCvClick}>
               <Button variant="coral" size="lg" className="gap-2">
                 <Download size={18} /> Download CV
@@ -51,7 +52,7 @@ export default function Hero() {
             </a>
           </motion.div>
 
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }} className="flex gap-3 pt-2">
+          <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: false }} transition={{ delay: 0.4 }} className="flex gap-3 pt-2">
             {hero.socials.map((s) => {
               const Icon = iconMap[s.icon] || Share2
               return (
@@ -65,8 +66,9 @@ export default function Hero() {
 
         <motion.div
           initial={{ opacity: 0, scale: 0.95, rotate: 0 }}
-          animate={{ opacity: 1, scale: 1, rotate: 2 }}
-          transition={{ type: "spring", stiffness: 120, damping: 15, delay: 0.3 }}
+          whileInView={{ opacity: 1, scale: 1, rotate: 2 }}
+          viewport={{ once: false, amount: 0.3 }}
+          transition={{ type: "spring", stiffness: 120, damping: 15 }}
           className="relative"
         >
           <div className="relative bg-white border-4 border-black rounded-[2rem] shadow-brutal-lg overflow-hidden aspect-[4/5] md:aspect-[4/4.5]">

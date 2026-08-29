@@ -33,20 +33,13 @@ export const about = {
   facts: ["Based in Jakarta, Indonesia", "Loves neobrutalism & playful motion", "Coffee + code = happiness"],
 }
 
-export const skills = [
-  { name: "React", icon: "Atom", bg: "#FFDE59" },
-  { name: "Tailwind CSS", icon: "Palette", bg: "#7BF1A8" },
-  { name: "TypeScript", icon: "Code2", bg: "#6EC1FF" },
-  { name: "Framer Motion", icon: "Sparkles", bg: "#FF82AC" },
-  { name: "Next.js", icon: "Layers", bg: "#B8A9FF" },
-  { name: "Node.js", icon: "Server", bg: "#FF9F45" },
-  { name: "Figma", icon: "Figma", bg: "#FF6B6B" },
-  { name: "Three.js", icon: "Box", bg: "#7BF1A8" },
-  { name: "Git", icon: "GitBranch", bg: "#FFDE59" },
-  { name: "Vite", icon: "Zap", bg: "#B8A9FF" },
-  { name: "D3.js", icon: "BarChart3", bg: "#6EC1FF" },
-  { name: "Python", icon: "Terminal", bg: "#FF9F45" },
+export const skillGroups = [
+  { title: "Frontend", bg: "#FFDE59", items: [{ name: "React", icon: "Atom", bg: "#FFDE59" }, { name: "Tailwind CSS", icon: "Palette", bg: "#7BF1A8" }, { name: "TypeScript", icon: "Code2", bg: "#6EC1FF" }, { name: "Framer Motion", icon: "Sparkles", bg: "#FF82AC" }, { name: "Next.js", icon: "Layers", bg: "#B8A9FF" }] },
+  { title: "Backend", bg: "#7BF1A8", items: [{ name: "Node.js", icon: "Server", bg: "#FF9F45" }, { name: "Python", icon: "Terminal", bg: "#FF9F45" }, { name: "PostgreSQL", icon: "Database", bg: "#6EC1FF" }, { name: "D3.js", icon: "BarChart3", bg: "#FFDE59" }] },
+  { title: "Tools", bg: "#B8A9FF", items: [{ name: "Figma", icon: "Figma", bg: "#FF6B6B" }, { name: "Three.js", icon: "Box", bg: "#7BF1A8" }, { name: "Git", icon: "GitBranch", bg: "#FFDE59" }, { name: "Vite", icon: "Zap", bg: "#B8A9FF" }] },
 ]
+// keep legacy flat for fallback
+export const skills = skillGroups.flatMap((g) => g.items)
 
 export const projects = [
   {

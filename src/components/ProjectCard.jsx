@@ -4,17 +4,18 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 
-export default function ProjectCard({ project, index }) {
+export default function ProjectCard({ project, index, full = false }) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ delay: index * 0.08, duration: 0.4 }}
-      whileHover={{ y: -6 }}
+      viewport={{ once: false, amount: 0.3 }}
+      exit={{ opacity: 0, y: 20 }}
+      transition={{ delay: index * 0.05, duration: 0.4 }}
+      whileHover={{ y: -4 }}
     >
-      <Card className="h-full flex flex-col hover:shadow-brutal-lg transition-all">
-        <div className="h-48 bg-cream border-b-4 border-black overflow-hidden relative">
+      <Card className={`flex flex-col hover:shadow-brutal-lg transition-all overflow-hidden ${full ? "min-h-[60vh]" : "h-full"}`}>
+        <div className={`${full ? "h-64 md:h-80" : "h-48"} bg-cream border-b-4 border-black overflow-hidden relative`}>
           <img
             src={project.image}
             alt={project.title}
@@ -30,9 +31,9 @@ export default function ProjectCard({ project, index }) {
           </div>
           <span className="absolute top-3 left-3 bg-white border-2 border-black rounded-full px-3 py-1 text-xs font-black">0{index + 1}</span>
         </div>
-        <CardContent className="p-5 flex flex-col flex-1 gap-3">
-          <h3 className="font-black uppercase tracking-tight text-lg leading-tight">{project.title}</h3>
-          <p className="text-sm font-medium text-black/70 line-clamp-3">{project.description}</p>
+        <CardContent className={`${full ? "p-8" : "p-5"} flex flex-col flex-1 gap-3`}>
+          <h3 className={`font-black uppercase tracking-tight ${full ? "text-2xl" : "text-lg"} leading-tight`}>{project.title}</h3>
+          <p className={`${full ? "text-base" : "text-sm"} font-medium text-black/70 ${full ? "" : "line-clamp-3"}`}>{project.description}</p>
           <div className="flex flex-wrap gap-2">
             {project.tags.map((t) => (
               <Badge key={t} variant="white" size="sm">{t}</Badge>
