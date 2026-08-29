@@ -7,7 +7,7 @@ import Marquee from "@/components/Marquee"
 
 export default function Skills() {
   return (
-    <section id="skills" className="bg-black text-white relative overflow-hidden">
+    <section id="skills" className="bg-black border-t-4 border-black text-white relative overflow-hidden">
       {/* marquee dropped directly into black — top border black explicit, clipped to prevent horizontal scroll */}
       <div className="relative z-10 rotate-[-1.2deg] origin-center scale-[1.02] -mx-1 border-t-4 border-black overflow-hidden">
         <Marquee text="TOOLS & TECH — TOOLS & TECH — TOOLS & TECH — TOOLS & TECH —" repeat={6} bg="bg-brand-yellow" color="text-black" className="border-y-4 border-black shadow-brutal py-5 text-2xl md:text-3xl" />
