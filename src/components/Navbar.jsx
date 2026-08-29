@@ -74,9 +74,10 @@ export default function Navbar() {
           >
           <motion.div
             layout
-            animate={{ width: open ? 520 : 56 }}
+            animate={{ width: open ? "auto" : 56 }}
             transition={{ type: "spring", stiffness: 300, damping: 25 }}
-            className="h-14 bg-brand-yellow border-4 border-black rounded-2xl shadow-brutal flex items-center overflow-hidden"
+            className="h-14 bg-brand-yellow border-4 border-black rounded-2xl shadow-brutal flex items-center overflow-hidden pr-2"
+            style={{ width: open ? "fit-content" : 56 }}
           >
               <button onClick={() => setOpen(!open)} className="h-14 w-14 flex items-center justify-center font-black text-lg shrink-0" aria-label="Toggle menu">
                 {open ? <X size={20} /> : "CA"}
