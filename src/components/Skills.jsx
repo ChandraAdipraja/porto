@@ -5,13 +5,15 @@ import * as Icons from "lucide-react"
 
 export default function Skills() {
   return (
-    <section id="skills" className="bg-white border-y-4 border-black">
-      <div className="max-w-7xl mx-auto px-6 py-16 md:py-20">
+    <section id="skills" className="bg-black text-white relative overflow-hidden">
+      {/* grid bg subtle on black */}
+      <div className="absolute inset-0 grid-bg-white opacity-[0.06]" aria-hidden />
+      <div className="relative max-w-7xl mx-auto px-6 py-16 md:py-20">
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="text-center mb-10">
           <h2 className="font-black uppercase text-5xl tracking-tighter">
-            Skills <span className="bg-brand-mint px-3 border-3 border-black rounded-xl rotate-1 inline-block">Stack</span>
+            Skills <span className="bg-brand-yellow text-black px-3 border-3 border-white rounded-xl rotate-1 inline-block">Stack</span>
           </h2>
-          <p className="font-medium mt-3">Frontend • Backend • Tools — scroll down keeps content</p>
+          <p className="font-medium mt-3 text-white/80">Frontend • Backend • Tools — colorful cards on black</p>
         </motion.div>
 
         <div className="grid md:grid-cols-3 gap-6">

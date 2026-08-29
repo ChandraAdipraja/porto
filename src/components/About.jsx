@@ -6,6 +6,8 @@ const floatEmojis = ["😎", "💻", "🎨", "🚀", "⚡", "✨", "🔥", "💡
 export default function About() {
   return (
     <section id="about" className="relative bg-white overflow-hidden py-20 md:py-28">
+      {/* Grid bg with opacity fade top low -> visible */}
+      <div className="absolute inset-0 grid-bg" style={{ maskImage: "linear-gradient(to bottom, transparent 0%, black 25%, black 100%)", WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, black 25%, black 100%)" }} aria-hidden />
       {/* Huge background text */}
       <div className="relative max-w-7xl mx-auto px-6">
         <motion.h2
