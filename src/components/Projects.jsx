@@ -32,23 +32,17 @@ export default function Projects() {
         </div>
       </div>
 
-      {/* Showcase — scroll stacking: each 100% freezes, next stacks on top */}
+      {/* Showcase — stack: 1 freezes 100% at top, 2 rises from bottom to overwrite 1, etc. */}
       <div className="relative">
         {projects.map((p, i) => (
           <div
             key={p.id}
             className="min-h-[100svh] h-screen sticky top-0 flex items-center bg-white border-t-4 border-black overflow-hidden"
-            style={{ zIndex: i + 1, top: `${i * 12}px` }}
+            style={{ zIndex: i + 1 }}
           >
-            <motion.div
-              initial={{ y: 30, scale: 0.98, opacity: 0.8 }}
-              whileInView={{ y: 0, scale: 1, opacity: 1 }}
-              viewport={{ once: true, amount: 0.5 }}
-              transition={{ duration: 0.6, ease: "easeOut" }}
-              className="w-full"
-            >
+            <div className="w-full">
               <ProjectCard project={p} index={i} splitV3 />
-            </motion.div>
+            </div>
           </div>
         ))}
         <div className="h-[5vh] bg-white" aria-hidden />
