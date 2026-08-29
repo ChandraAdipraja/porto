@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
-import { X } from "lucide-react"
+import { X, Menu } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { navLinks, hero } from "@/data"
 
@@ -25,13 +25,11 @@ export default function Navbar() {
     return () => obs.disconnect()
   }, [])
 
-  useEffect(() => {
-    if (!scrolled) setOpen(false)
-  }, [scrolled])
+  useEffect(() => { if (!scrolled) setOpen(false) }, [scrolled])
 
   return (
     <>
-      {/* Top navbar — only visible at top, no border */}
+      {/* Top navbar — only at top, space-between, no border */}
       <AnimatePresence>
         {!scrolled && (
           <motion.header
@@ -48,12 +46,10 @@ export default function Navbar() {
                   <a key={l.href} href={l.href} className={`px-4 py-2 font-black uppercase text-sm border-2 rounded-xl transition-all ${active === l.href.slice(1) ? "bg-brand-yellow border-black shadow-brutal-sm" : "border-transparent hover:border-black"}`}>{l.label}</a>
                 ))}
               </nav>
-              {/* mobile hamburger at top bar as fallback */}
               <button onClick={() => setOpen(!open)} className="md:hidden border-3 border-black rounded-xl px-4 py-2 bg-brand-yellow font-black shadow-brutal-sm" aria-label="Menu">MENU</button>
             </div>
-            {/* mobile dropdown for top state */}
             <AnimatePresence>
-              {open && (
+              {open && !scrolled && (
                 <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="md:hidden overflow-hidden bg-cream border-t-2 border-black/10">
                   <div className="px-6 py-4 space-y-2">
                     {navLinks.map((l) => <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="block font-black uppercase py-2">{l.label}</a>)}
@@ -66,62 +62,55 @@ export default function Navbar() {
         )}
       </AnimatePresence>
 
-      {/* CA floating button — visible when scrolled */}
+      {/* CA button at top-left when scrolled — expands to right, no sidebar */}
       <AnimatePresence>
         {scrolled && (
-          <motion.button
+          <motion.div
             initial={{ scale: 0, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0, opacity: 0 }}
             transition={{ type: "spring", stiffness: 400, damping: 20 }}
-            onClick={() => setOpen(!open)}
-            className="fixed top-4 right-4 z-50 h-14 w-14 bg-brand-yellow border-4 border-black rounded-2xl font-black text-lg shadow-brutal flex items-center justify-center hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-brutal-lg transition-all"
-            aria-label="Open menu"
+            className="fixed top-4 left-4 z-50 flex items-center"
           >
-            {open ? <X size={20} /> : "CA"}
-          </motion.button>
-        )}
-      </AnimatePresence>
-
-      {/* Drawer from right — triggered by CA */}
-      <AnimatePresence>
-        {scrolled && open && (
-          <>
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setOpen(false)} className="fixed inset-0 bg-black/30 backdrop-blur-sm z-40" />
             <motion.div
-              initial={{ x: "100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "100%" }}
-              transition={{ type: "spring", stiffness: 300, damping: 30 }}
-              className="fixed top-0 right-0 h-full w-[320px] max-w-[85vw] bg-white border-l-4 border-black z-50 p-6 flex flex-col gap-6"
+              layout
+              animate={{ width: open ? 380 : 56 }}
+              transition={{ type: "spring", stiffness: 300, damping: 25 }}
+              className="h-14 bg-brand-yellow border-4 border-black rounded-2xl shadow-brutal flex items-center overflow-hidden"
             >
-              <div className="flex items-center justify-between">
-                <span className="font-black uppercase text-xl">Menu</span>
-                <button onClick={() => setOpen(false)} className="border-3 border-black rounded-xl p-2 bg-cream"><X size={18} /></button>
-              </div>
-              <nav className="flex flex-col gap-3">
-                {navLinks.map((l, i) => (
-                  <motion.a
-                    key={l.href}
-                    href={l.href}
-                    onClick={() => setOpen(false)}
-                    initial={{ x: 20, opacity: 0 }}
-                    animate={{ x: 0, opacity: 1 }}
-                    transition={{ delay: i * 0.05 }}
-                    className={`px-4 py-3 font-black uppercase border-3 rounded-xl ${active === l.href.slice(1) ? "bg-brand-yellow border-black shadow-brutal-sm" : "bg-cream border-black"}`}
+              <button onClick={() => setOpen(!open)} className="h-14 w-14 flex items-center justify-center font-black text-lg shrink-0" aria-label="Toggle menu">
+                {open ? <X size={20} /> : "CA"}
+              </button>
+              <AnimatePresence>
+                {open && (
+                  <motion.nav
+                    initial={{ opacity: 0, x: -10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -10 }}
+                    transition={{ delay: 0.1 }}
+                    className="flex items-center gap-1 pr-2"
                   >
-                    {l.label}
-                  </motion.a>
-                ))}
-              </nav>
-              <a href={hero.cv} download className="mt-auto"><Button variant="coral" size="lg" className="w-full">Download CV</Button></a>
-              <p className="text-center font-bold text-sm">CHANDRA ADIPRAJA</p>
+                    {navLinks.map((l, i) => (
+                      <motion.a
+                        key={l.href}
+                        href={l.href}
+                        onClick={() => setOpen(false)}
+                        initial={{ opacity: 0, y: -5 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.12 + i * 0.04 }}
+                        className={`px-3 py-2 font-black uppercase text-xs whitespace-nowrap border-2 rounded-xl ${active === l.href.slice(1) ? "bg-black text-white border-black" : "bg-white border-black hover:bg-cream"}`}
+                      >
+                        {l.label}
+                      </motion.a>
+                    ))}
+                  </motion.nav>
+                )}
+              </AnimatePresence>
             </motion.div>
-          </>
+          </motion.div>
         )}
       </AnimatePresence>
 
-      {/* spacer for fixed header */}
       <div className="h-[72px]" aria-hidden />
     </>
   )
