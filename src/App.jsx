@@ -14,9 +14,9 @@ export default function App() {
       <main>
         <Hero />
         <About />
-        {/* rotated marquee replaces border */}
-        <div className="relative -my-3 z-10 rotate-[-1.2deg] origin-left scale-[1.02]">
-          <Marquee text="TOOLS & TECH — TOOLS & TECH — TOOLS & TECH —" repeat={6} bg="bg-brand-yellow" color="text-black" className="border-4 shadow-brutal" />
+        {/* bigger rotated marquee */}
+        <div className="relative -my-4 z-10 rotate-[-1.4deg] origin-left scale-[1.03]">
+          <Marquee text="TOOLS & TECH — TOOLS & TECH — TOOLS & TECH — TOOLS & TECH —" repeat={6} bg="bg-brand-yellow" color="text-black" className="border-4 shadow-brutal py-5 text-2xl md:text-3xl" />
         </div>
         <Skills />
         <Projects />
