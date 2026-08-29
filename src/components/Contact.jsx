@@ -21,7 +21,7 @@ export default function Contact() {
 
   return (
     <section id="contact" className="bg-brand-purple border-b-4 border-black">
-      <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: false, amount: 0.3 }} exit={{ opacity: 0, y: 30 }} transition={{ duration: 0.5 }} className="max-w-7xl mx-auto px-6 py-16 md:py-20">
+      <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.5 }} className="max-w-7xl mx-auto px-6 py-16 md:py-20">
         <Card className="max-w-4xl mx-auto shadow-brutal-lg">
           <CardContent className="p-8 md:p-10 text-center space-y-6">
             <div className="inline-flex bg-brand-yellow border-3 border-black rounded-full px-5 py-2 font-black uppercase text-sm shadow-brutal-sm">Contact ● Open for work</div>

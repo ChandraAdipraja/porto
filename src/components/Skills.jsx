@@ -7,11 +7,11 @@ export default function Skills() {
   return (
     <section id="skills" className="bg-white border-y-4 border-black">
       <div className="max-w-7xl mx-auto px-6 py-16 md:py-20">
-        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: false }} transition={{ duration: 0.5 }} className="text-center mb-10">
+        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="text-center mb-10">
           <h2 className="font-black uppercase text-5xl tracking-tighter">
             Skills <span className="bg-brand-mint px-3 border-3 border-black rounded-xl rotate-1 inline-block">Stack</span>
           </h2>
-          <p className="font-medium mt-3">Frontend • Backend • Tools — scroll down to load, scroll up to hide</p>
+          <p className="font-medium mt-3">Frontend • Backend • Tools — scroll down keeps content</p>
         </motion.div>
 
         <div className="grid md:grid-cols-3 gap-6">
@@ -20,8 +20,7 @@ export default function Skills() {
               key={group.title}
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, amount: 0.2 }}
-              exit={{ opacity: 0, y: 40 }}
+              viewport={{ once: true, amount: 0.2 }}
               transition={{ delay: gi * 0.12, duration: 0.5 }}
               className="border-4 border-black rounded-3xl p-6 shadow-brutal"
               style={{ background: group.bg }}
@@ -35,7 +34,7 @@ export default function Skills() {
                       key={s.name}
                       initial={{ opacity: 0, x: -10 }}
                       whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: false }}
+                      viewport={{ once: true }}
                       transition={{ delay: gi * 0.1 + i * 0.05 }}
                       className="bg-white border-3 border-black rounded-xl p-3 flex items-center gap-3 shadow-brutal-sm"
                     >

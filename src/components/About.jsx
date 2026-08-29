@@ -11,7 +11,7 @@ export default function About() {
         <motion.h2
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.3 }}
+          viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.6 }}
           className="font-black uppercase tracking-tighter leading-[0.8] text-[14vw] md:text-[11vw] text-center select-none"
         >
@@ -39,7 +39,7 @@ export default function About() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.3 }}
+          viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.5, delay: 0.2 }}
           className="relative z-10 max-w-3xl mx-auto mt-10 bg-cream border-4 border-black rounded-3xl p-8 md:p-10 shadow-brutal-lg text-center"
         >
@@ -60,8 +60,7 @@ export default function About() {
               key={s.label}
               initial={{ opacity: 0, y: 30, rotate: 0 }}
               whileInView={{ opacity: 1, y: 0, rotate: [-4, 4, -4][i] || 0 }}
-              viewport={{ once: false, amount: 0.3 }}
-              exit={{ opacity: 0, y: 30 }}
+              viewport={{ once: true, amount: 0.3 }}
               transition={{ delay: i * 0.1, duration: 0.5 }}
               animate={{ y: [-4, 4, -4] }}
               style={{ background: s.bg }}
@@ -87,7 +86,7 @@ export default function About() {
               key={s.label + "-m"}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false }}
+              viewport={{ once: true }}
               transition={{ delay: i * 0.08 }}
               style={{ background: s.bg }}
               className="border-4 border-black rounded-2xl p-5 shadow-brutal flex items-center justify-between"
