@@ -3,7 +3,7 @@ export default function Footer() {
   return (
     <footer className="bg-black text-white">
       <div className="max-w-7xl mx-auto px-6 py-10 flex flex-col md:flex-row justify-between gap-8">
-        <p className="font-black uppercase tracking-tighter text-2xl md:text-4xl leading-none whitespace-nowrap">
+        <p className="font-black uppercase tracking-tighter text-4xl md:text-6xl leading-none whitespace-nowrap justify-center md:justify-start flex items-center gap-2">
           CHANDRA ADIPRAJA
         </p>
         <div className="flex flex-col items-start md:items-end gap-3">
