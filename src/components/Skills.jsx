@@ -33,7 +33,7 @@ export default function Skills() {
               className="border-4 border-black rounded-3xl p-6 shadow-brutal"
               style={{ background: group.bg }}
             >
-              <h3 className="font-black uppercase text-xl mb-4 bg-white border-3 border-black rounded-xl px-4 py-2 inline-block shadow-brutal-sm">{group.title}</h3>
+              <h3 className="font-black uppercase text-xl mb-4 bg-white text-black border-3 border-black rounded-xl px-4 py-2 inline-block shadow-brutal-sm">{group.title}</h3>
               <div className="grid grid-cols-1 gap-3">
                 {group.items.map((s, i) => {
                   const Icon = Icons[s.icon] || Icons.Code2
@@ -46,9 +46,9 @@ export default function Skills() {
                       transition={{ delay: gi * 0.1 + i * 0.05 }}
                       className="bg-white border-3 border-black rounded-xl p-3 flex items-center gap-3 shadow-brutal-sm"
                     >
-                      <span className="h-10 w-10 rounded-lg border-2 border-black flex items-center justify-center" style={{ background: s.bg }}><Icon size={18} /></span>
-                      <span className="font-black uppercase text-sm">{s.name}</span>
-                      <Badge variant="white" size="sm" className="ml-auto">Pro</Badge>
+                      <span className="h-10 w-10 rounded-lg border-2 border-black flex items-center justify-center text-black" style={{ background: s.bg }}><Icon size={18} /></span>
+                      <span className="font-black uppercase text-sm text-black">{s.name}</span>
+                      <Badge variant="white" size="sm" className="ml-auto text-black">Pro</Badge>
                     </motion.div>
                   )
                 })}

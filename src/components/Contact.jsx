@@ -1,71 +1,91 @@
-import { useState } from "react"
 import { motion } from "framer-motion"
-import { Mail, Copy, Check, CodeXml, Briefcase, Camera, Share2 } from "lucide-react"
-import { Card, CardContent } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { contact } from "@/data"
+import { Mail, CodeXml, Briefcase, Camera, Share2, Home, User, Layers, FolderKanban, Send } from "lucide-react"
+import { contact, navLinks } from "@/data"
 
 const iconMap = { Github: CodeXml, Linkedin: Briefcase, Instagram: Camera, Mail, CodeXml, Briefcase, Camera, github: CodeXml, linkedin: Briefcase, instagram: Camera, mail: Mail, Share2 }
 
+const sitemap = [
+  { label: "Home", href: "#", icon: Home },
+  { label: "About", href: "#about", icon: User },
+  { label: "Skills", href: "#skills", icon: Layers },
+  { label: "Projects", href: "#projects", icon: FolderKanban },
+  { label: "Contact", href: "#contact", icon: Send },
+]
+
+const socials5 = [
+  { name: "GitHub", url: "https://github.com", icon: CodeXml, bg: "#FFDE59" },
+  { name: "LinkedIn", url: "https://linkedin.com", icon: Briefcase, bg: "#6EC1FF" },
+  { name: "Instagram", url: "https://instagram.com", icon: Camera, bg: "#FF82AC" },
+  { name: "Dribbble", url: "#", icon: Share2, bg: "#B8A9FF" },
+  { name: "Email", url: "mailto:hello@example.com", icon: Mail, bg: "#7BF1A8" },
+]
+
 export default function Contact() {
-  const [copied, setCopied] = useState(false)
-  const copyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(contact.email)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 1500)
-    } catch {
-      window.prompt("Copy email:", contact.email)
-    }
-  }
-
   return (
-    <section id="contact" className="relative bg-brand-purple border-b-4 border-black overflow-hidden">
+    <section id="contact" className="relative bg-brand-purple overflow-hidden">
       <div className="absolute inset-0 grid-bg opacity-20" aria-hidden />
-      <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.5 }} className="relative max-w-7xl mx-auto px-6 py-16 md:py-20">
-        <Card className="max-w-4xl mx-auto shadow-brutal-lg">
-          <CardContent className="p-8 md:p-10 text-center space-y-6">
-            <div className="inline-flex bg-brand-yellow border-3 border-black rounded-full px-5 py-2 font-black uppercase text-sm shadow-brutal-sm">Contact ● Open for work</div>
-            <h2 className="font-black uppercase text-4xl md:text-5xl tracking-tighter">{contact.headline}</h2>
-            <p className="font-medium text-lg max-w-2xl mx-auto text-black/70">{contact.sub}</p>
+      <div className="relative max-w-7xl mx-auto px-6 py-16 md:py-20">
+        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-10">
+          <h2 className="font-black uppercase text-5xl tracking-tighter">Let&apos;s <span className="bg-black text-white px-3 border-3 border-black rounded-xl">Connect</span></h2>
+          <p className="font-medium mt-3 max-w-2xl mx-auto">{contact.sub}</p>
+        </motion.div>
 
-            <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-              <div className="flex items-center gap-2 bg-cream border-3 border-black rounded-xl px-4 py-3 shadow-brutal-sm">
-                <Mail size={18} />
-                <span className="font-black">{contact.email}</span>
-                <button onClick={copyEmail} className="ml-2 bg-white border-2 border-black rounded-lg p-1.5 hover:bg-brand-yellow transition-colors" aria-label="Copy email">
-                  {copied ? <Check size={16} /> : <Copy size={16} />}
-                </button>
-              </div>
-              <a href={`mailto:${contact.email}`}>
-                <Button variant="coral" size="lg">Send Email</Button>
-              </a>
-            </div>
-
-            <div className="flex flex-wrap justify-center gap-3 pt-4">
-              {contact.socials.map((s) => {
-                const Icon = iconMap[s.icon] || Share2
+        <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+          {/* Left: Sitemap — 5 neobrutalism white cards */}
+          <div>
+            <h3 className="font-black uppercase text-lg mb-4 bg-white border-3 border-black rounded-xl px-4 py-2 inline-block shadow-brutal-sm">Sitemap</h3>
+            <div className="grid gap-3">
+              {sitemap.map((s, i) => {
+                const Icon = s.icon
                 return (
-                  <a key={s.name} href={s.url} target="_blank" rel="noreferrer">
-                    <Button variant="white" size="default" className="gap-2">
-                      <Icon size={18} /> {s.name}
-                    </Button>
-                  </a>
+                  <motion.a
+                    key={s.label}
+                    href={s.href}
+                    initial={{ opacity: 0, x: -10 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: i * 0.05 }}
+                    className="bg-white border-4 border-black rounded-2xl p-4 flex items-center gap-3 shadow-brutal hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-brutal-lg transition-all"
+                  >
+                    <span className="h-10 w-10 rounded-xl bg-cream border-2 border-black flex items-center justify-center"><Icon size={18} /></span>
+                    <span className="font-black uppercase">{s.label}</span>
+                    <span className="ml-auto font-black">↗</span>
+                  </motion.a>
                 )
               })}
             </div>
+          </div>
 
-            <p className="text-sm font-medium text-black/60">Replace links & email in <code className="bg-cream border-2 border-black rounded px-2 py-0.5 font-black">src/data.js</code></p>
-          </CardContent>
-        </Card>
-
-        {/* confetti dots */}
-        <div className="max-w-4xl mx-auto grid grid-cols-6 gap-2 mt-6 opacity-60">
-          {Array.from({ length: 12 }).map((_, i) => (
-            <div key={i} className="h-3 w-3 rounded-full border-2 border-black" style={{ background: ["#FFDE59","#FF6B6B","#7BF1A8","#6EC1FF","#FF82AC","#B8A9FF"][i % 6] }} />
-          ))}
+          {/* Right: Socials — 5 cards different colors */}
+          <div>
+            <h3 className="font-black uppercase text-lg mb-4 bg-black text-white border-3 border-black rounded-xl px-4 py-2 inline-block shadow-brutal-sm">Socials</h3>
+            <div className="grid gap-3">
+              {socials5.map((s, i) => {
+                const Icon = iconMap[s.name] || s.icon
+                return (
+                  <motion.a
+                    key={s.name}
+                    href={s.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    initial={{ opacity: 0, x: 10 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: i * 0.05 }}
+                    style={{ background: s.bg }}
+                    className="border-4 border-black rounded-2xl p-4 flex items-center gap-3 shadow-brutal hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-brutal-lg transition-all"
+                  >
+                    <span className="h-10 w-10 rounded-xl bg-white border-2 border-black flex items-center justify-center"><Icon size={18} /></span>
+                    <span className="font-black uppercase">{s.name}</span>
+                    <span className="ml-auto bg-white border-2 border-black rounded-full px-3 py-1 text-xs font-black">↗</span>
+                  </motion.a>
+                )
+              })}
+            </div>
+            <p className="text-sm font-bold mt-4 text-center">Email: <span className="bg-white border-2 border-black rounded px-2 py-1">{contact.email}</span></p>
+          </div>
         </div>
-      </motion.div>
+      </div>
     </section>
   )
 }
