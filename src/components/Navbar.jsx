@@ -77,8 +77,8 @@ export default function Navbar() {
             transition={{ type: "spring", stiffness: 350, damping: 28 }}
             className="h-14 bg-brand-yellow border-4 border-black rounded-2xl shadow-brutal flex items-center overflow-hidden"
           >
-              <button onClick={() => setOpen(!open)} className="h-14 w-14 flex items-center justify-center font-black text-lg shrink-0" aria-label="Toggle menu">
-                {open ? <X size={20} /> : "CA"}
+              <button onClick={() => setOpen(!open)} className="h-14 w-14 flex items-center justify-center font-black text-lg shrink-0 rounded-none" aria-label="Toggle menu">
+                {open ? <X size={20} /> : "CA. "}
               </button>
               <AnimatePresence>
                 {open && (
