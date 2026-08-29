@@ -14,7 +14,7 @@ export default function Projects() {
 
       <div className="relative">
         {projects.map((p, i) => (
-          <div key={p.id} className="min-h-[100vh] sticky top-[72px] flex items-center bg-white border-t-4 border-black" style={{ zIndex: i + 1 }}>
+          <div key={p.id} className="min-h-[100svh] h-screen sticky top-0 flex items-center bg-white border-t-4 border-black overflow-hidden" style={{ zIndex: i + 1 }}>
             <motion.div
               initial={{ opacity: 0, y: 60 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -26,7 +26,7 @@ export default function Projects() {
             </motion.div>
           </div>
         ))}
-        <div className="h-[10vh] bg-white" aria-hidden />
+        <div className="h-[5vh] bg-white" aria-hidden />
       </div>
     </section>
   )
