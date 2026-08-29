@@ -70,14 +70,14 @@ export default function Navbar() {
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0, opacity: 0 }}
             transition={{ type: "spring", stiffness: 400, damping: 20 }}
-            className="fixed top-4 left-4 z-50 flex items-center"
+            className="fixed top-4 left-8 z-50 flex items-center"
           >
-            <motion.div
-              layout
-              animate={{ width: open ? 380 : 56 }}
-              transition={{ type: "spring", stiffness: 300, damping: 25 }}
-              className="h-14 bg-brand-yellow border-4 border-black rounded-2xl shadow-brutal flex items-center overflow-hidden"
-            >
+          <motion.div
+            layout
+            animate={{ width: open ? 520 : 56 }}
+            transition={{ type: "spring", stiffness: 300, damping: 25 }}
+            className="h-14 bg-brand-yellow border-4 border-black rounded-2xl shadow-brutal flex items-center overflow-hidden"
+          >
               <button onClick={() => setOpen(!open)} className="h-14 w-14 flex items-center justify-center font-black text-lg shrink-0" aria-label="Toggle menu">
                 {open ? <X size={20} /> : "CA"}
               </button>
