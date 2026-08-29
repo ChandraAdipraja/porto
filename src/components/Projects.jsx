@@ -32,22 +32,18 @@ export default function Projects() {
         </div>
       </div>
 
-      {/* Showcase — 100% view each, next drops from bottom covering previous */}
+      {/* Showcase — freeze 100% then overdisplay: project1 frozen, project2 covers it */}
       <div className="relative">
         {projects.map((p, i) => (
-          <motion.div
+          <div
             key={p.id}
-            initial={{ y: 80, opacity: 0 }}
-            whileInView={{ y: 0, opacity: 1 }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1], delay: 0.05 }}
             className="min-h-[100svh] h-screen sticky top-0 flex items-center bg-white border-t-4 border-black overflow-hidden"
             style={{ zIndex: i + 1 }}
           >
             <div className="w-full">
               <ProjectCard project={p} index={i} splitV3 />
             </div>
-          </motion.div>
+          </div>
         ))}
         <div className="h-[5vh] bg-white" aria-hidden />
       </div>
