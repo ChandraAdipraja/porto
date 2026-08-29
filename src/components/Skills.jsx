@@ -3,12 +3,18 @@ import { Badge } from "@/components/ui/badge"
 import { skillGroups } from "@/data"
 import * as Icons from "lucide-react"
 
+import Marquee from "@/components/Marquee"
+
 export default function Skills() {
   return (
     <section id="skills" className="bg-black text-white relative overflow-hidden">
+      {/* marquee dropped directly into black — no white gap */}
+      <div className="relative z-10 rotate-[-1.4deg] origin-left scale-[1.03] -mx-2">
+        <Marquee text="TOOLS & TECH — TOOLS & TECH — TOOLS & TECH — TOOLS & TECH —" repeat={6} bg="bg-brand-yellow" color="text-black" className="border-y-4 border-black shadow-brutal py-5 text-2xl md:text-3xl" />
+      </div>
       {/* grid bg subtle on black */}
       <div className="absolute inset-0 grid-bg-white opacity-[0.06]" aria-hidden />
-      <div className="relative max-w-7xl mx-auto px-6 py-16 md:py-20">
+      <div className="relative max-w-7xl mx-auto px-6 py-16 md:py-20 pt-20">
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="text-center mb-10">
           <h2 className="font-black uppercase text-5xl tracking-tighter">
             Skills <span className="bg-brand-yellow text-black px-3 border-3 border-white rounded-xl rotate-1 inline-block">Stack</span>
