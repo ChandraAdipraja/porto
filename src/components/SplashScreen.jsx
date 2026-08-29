@@ -67,19 +67,16 @@ export default function SplashScreen({ onComplete }) {
               I&apos;M
             </motion.span>
 
-            <div className="relative flex items-center min-w-[280px] lg:min-w-[420px] h-[70px] lg:h-[80px] overflow-hidden bg-white border-4 border-black rounded-2xl shadow-brutal px-4">
+            <div className="relative flex items-center min-w-[320px] lg:min-w-[520px] h-[80px] lg:h-[100px] overflow-hidden px-2">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={roles[index]}
-                  initial={{ y: 40, opacity: 0 }}
-                  animate={{ y: 0, opacity: 1, transition: { duration: 0.3 } }}
-                  exit={{ y: -40, opacity: 0, transition: { duration: 0.3 } }}
-                  className="flex items-center gap-3 absolute"
+                  initial={{ y: 50, opacity: 0, rotate: -2 }}
+                  animate={{ y: 0, opacity: 1, rotate: [-2, 2, -1, 1][index % 4], transition: { duration: 0.35 } }}
+                  exit={{ y: -50, opacity: 0, rotate: 2, transition: { duration: 0.3 } }}
+                  className="absolute"
                 >
-                  <span className="font-black uppercase tracking-tight text-lg lg:text-2xl whitespace-nowrap">{roles[index]}</span>
-                  <span className="h-12 w-12 lg:h-16 lg:w-16 bg-white border-3 border-black rounded-xl flex items-center justify-center overflow-hidden shrink-0 shadow-brutal-sm">
-                    <img src={`/images/gifts/${gifts[index]}`} alt="Gift" className="w-full h-full object-contain" onError={(e) => { e.currentTarget.style.display = "none"; e.currentTarget.parentElement.textContent = ["🚀","🎨","🎮","➜"][index] }} />
-                  </span>
+                  <span className="font-black uppercase tracking-tighter text-4xl lg:text-6xl whitespace-nowrap leading-none" style={{ transform: `rotate(${[-1.5, 1.2, -0.8, 0.9][index % 4]}deg)` }}>{roles[index]}</span>
                 </motion.div>
               </AnimatePresence>
             </div>
