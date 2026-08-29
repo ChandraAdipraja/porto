@@ -5,11 +5,12 @@
 @tailwind utilities;
 
 @layer base {
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; overflow-x: hidden; }
   body {
-    @apply bg-cream text-ink font-sans antialiased;
+    @apply bg-cream text-ink font-sans antialiased overflow-x-hidden;
     font-family: "Montserrat", system-ui, sans-serif;
   }
+  #root { @apply overflow-x-hidden; }
 }
 
 @layer utilities {
